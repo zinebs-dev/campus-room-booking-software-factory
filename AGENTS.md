@@ -4,8 +4,8 @@ A small Spring Boot web app to view, book and cancel campus rooms.
 
 ## Commands
 
-- `./mvnw verify` (compile and run all tests; `mvnw.cmd verify` on Windows)
-- `./mvnw spring-boot:run` (start the app on http://localhost:8080)
+- `cd booking && ./mvnw verify` (compile and run all tests; `mvnw.cmd verify` on Windows)
+- `cd booking && ./mvnw spring-boot:run` (start the app on http://localhost:8080)
 
 ## Rules
 
@@ -15,6 +15,7 @@ A small Spring Boot web app to view, book and cancel campus rooms.
 - Write a failing test before any code.
 - Run `./mvnw verify` before every commit.
 - Never delete or weaken an ADR or a test without asking.
+- The Spring Boot project lives in `booking/` (pom.xml, src/, mvnw). Run all Maven commands from there.
 
 ## Agent skills
 
