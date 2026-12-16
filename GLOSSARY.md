@@ -32,7 +32,10 @@ The step in which a **User** proves ownership of their email address and sets th
 _Avoid_: Registration, onboarding, setup
 
 **Campus email domain**:
-The email address domain the campus issues. A self-registration from any other domain is refused.
+One of the two email address domains the campus issues, matched as a whole and never as a
+suffix. `etu.uae.ac.ma` is the student domain, the only one a self-registration accepts;
+`uae.ac.ma` is the staff domain. An **Administrator** may create a **User** on either
+domain. A self-registration from any other domain is refused.
 _Avoid_: Allowed domain, whitelist, email filter
 
 **Bootstrap administrator**:
@@ -54,7 +57,7 @@ The maximum number of people a **Room** can hold. Informational: it never decide
 _Avoid_: Size, seats, headcount
 
 **Equipment**:
-The items a **Room** provides for the people using it, such as a projector or whiteboard. Informational: it never decides who may book.
+The items a **Room** provides for the people using it, such as a projector or whiteboard. One plain comma-separated text value, printed as it is stored. Informational: it never decides who may book.
 _Avoid_: Facilities, amenities, features
 
 **Restricted room**:
