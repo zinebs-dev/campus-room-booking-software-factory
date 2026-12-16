@@ -1,6 +1,6 @@
 # Product specification: campus room booking
 
-Derived from `docs/brief.md`, `GLOSSARY.md` and ADR-0001 to ADR-0015. The ADRs are
+Derived from `docs/brief.md`, `GLOSSARY.md` and ADR-0001 to ADR-0022. The ADRs are
 authoritative wherever this document and they disagree. Vocabulary is the glossary's,
 exactly, including the terms it says to avoid.
 
