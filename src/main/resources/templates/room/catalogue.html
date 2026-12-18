@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Room Booking</title>
+</head>
+<body>
+<h1>Room catalogue</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Building</th>
+        <th>Capacity</th>
+        <th>Equipment</th>
+        <th>Restricted room</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="room : ${rooms}">
+        <td th:text="${room.name}">Name</td>
+        <td th:text="${room.building}">Building</td>
+        <td th:text="${room.capacity}">Capacity</td>
+        <td th:text="${room.equipment}">Equipment</td>
+        <td th:text="${room.restricted} ? 'staff only' : ''"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
