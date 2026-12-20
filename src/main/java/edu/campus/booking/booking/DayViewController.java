@@ -40,6 +40,10 @@ public class DayViewController {
 		modelAndView.addObject("selectedDate", selectedDate);
 		modelAndView.addObject("selectableDates", range.dates());
 		modelAndView.addObject("rooms", dayViewService.roomsFor(selectedDate));
+		modelAndView.addObject("bookingDate", selectedDate.toString());
+		modelAndView.addObject("bookingRoom", null);
+		modelAndView.addObject("bookingStart", "");
+		modelAndView.addObject("bookingEnd", "");
 		return modelAndView;
 	}
 
