@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="switcher">
+    <p>Current User: <span th:text="${currentUser.name}">Amine Benali</span> (<span th:text="${currentUser.role.label}">Student</span>)</p>
+    <form method="post" action="/user/switch">
+        <label for="userId">User switcher</label>
+        <select id="userId" name="userId">
+            <option th:each="user : ${users}"
+                    th:value="${user.id}"
+                    th:text="${user.name}"
+                    th:selected="${user.id == currentUser.id}">Amine Benali</option>
+        </select>
+        <button type="submit">Switch</button>
+    </form>
+</header>
+</body>
+</html>
