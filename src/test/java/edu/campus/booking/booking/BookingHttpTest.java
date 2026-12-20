@@ -101,7 +101,7 @@ class BookingHttpTest {
 	}
 
 	@Test
-	void validRequestStoresBookingForCurrentUserAndShowsSlotOccupied() throws Exception {
+	void validRequestStoresBookingForCurrentUserAndShowsItOccupied() throws Exception {
 		LocalDate date = today.plusDays(1);
 		LocalTime start = LocalTime.of(10, 0);
 		LocalTime end = start.plusMinutes(minDurationMinutes);
