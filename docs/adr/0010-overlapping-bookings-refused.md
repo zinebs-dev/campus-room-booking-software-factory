@@ -1,5 +1,7 @@
 # Overlapping bookings are refused; touching ones are allowed
 
+_Superseded by [ADR-0026](0026-double-booking-per-room-lock.md)._
+
 Two bookings on the same room overlap when each starts before the other ends, and the later request is refused. A booking that starts exactly as another ends is fine, and no buffer is required between them. The rule has no exceptions for any role, and it is enforced twice: the application refuses an overlapping request, and PostgreSQL enforces the same rule with an exclusion constraint, so two requests racing for the same interval cannot both be accepted. A cancelled booking no longer occupies its room and does not block a new one.
 
 ## Considered Options

@@ -1,5 +1,7 @@
 # Forgotten passwords are out of scope for this version
 
+_Superseded by [ADR-0027](0027-core-scope-five-stories.md)._
+
 _Extends [ADR-0015](0015-out-of-scope.md): one more thing this version deliberately does not do._
 
 A **User** who forgets their password has no in-app way to regain access in this version.

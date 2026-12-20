@@ -1,5 +1,7 @@
 # Pinned PostgreSQL version is 17, read from Compose
 
+_Superseded by [ADR-0025](0025-embedded-in-memory-h2.md)._
+
 PostgreSQL is pinned to major version 17 through the image `postgres:17` in `compose.yaml`.
 Docker Compose reads that image directly, and the Testcontainers suite reads the same image
 from `compose.yaml`, so the local database and the test database cannot drift to different

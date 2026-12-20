@@ -1,5 +1,7 @@
 # Identity and role-based access control
 
+_Superseded by [ADR-0024](0024-user-switcher-replaces-accounts.md)._
+
 The app must know who is booking and must refuse restricted rooms to people who are not allowed to take them. Users therefore authenticate with an email address and password through Spring Security, and each user holds exactly one role — `STUDENT`, `STAFF` or `ADMIN` — which decides both what they may book and whether they may manage other users. The three roles form a ladder — `ADMIN` over `STAFF` over `STUDENT` — so a user never needs more than one. A user may not act without a role: public registration creates `STUDENT` accounts, and `STAFF` accounts come into existence only through an `ADMIN`.
 
 An `ADMIN` assigns roles directly, after verifying the person outside the app; there is no request queue for staff access. Two actions cover this: create a new account with a role, or change the role of an existing account — a promoted `STUDENT` keeps their email, password and booking history.

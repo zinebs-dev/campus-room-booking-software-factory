@@ -1,5 +1,7 @@
 # Bootstrap administrator: environment or refuse startup
 
+_Superseded by [ADR-0024](0024-user-switcher-replaces-accounts.md)._
+
 _Clarifies [ADR-0001](0001-identity-and-role-based-access.md): what "startup must refuse a state where an administrator is expected but absent" means in operation._
 
 At startup the app checks whether the database holds an `ADMIN`. If it holds none, the

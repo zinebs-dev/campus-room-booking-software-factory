@@ -1,5 +1,7 @@
 # Bookings are visible as occupancy, not as their booker
 
+_Clarified by [ADR-0024](0024-user-switcher-replaces-accounts.md): "signed in" means the Current User, and only Student and Staff Roles exist._
+
 Any signed-in user can see every room and whether it is available. A booking that belongs to someone else appears only as "occupied" for its interval — no name, no role, no contact details; a user sees the full details of their own bookings, and credentials and personal information are never exposed. Resolving a specific dispute therefore happens through the people involved, not through the app.
 
 ## Considered Options

@@ -1,5 +1,7 @@
 # A user cannot be in two rooms at once
 
+_Superseded by [ADR-0027](0027-core-scope-five-stories.md)._
+
 A user may hold as many bookings on a day as they like, in different rooms, provided no two of their bookings overlap; a booking that starts exactly as another of theirs ends is allowed. A booking is refused when it overlaps an existing un-cancelled booking of the same user, in any room, and the rule applies to every role without exception. Cancelled bookings no longer count towards it.
 
 ## Considered Options
