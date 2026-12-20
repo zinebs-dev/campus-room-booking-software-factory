@@ -17,6 +17,27 @@
     </select>
     <button type="submit">Show</button>
 </form>
+<p th:if="${fieldValidationError}" class="field-validation" role="alert"
+   th:text="${fieldValidationError}">Field validation message</p>
+<p th:if="${bookingConfirmation}" class="booking-confirmation" role="status"
+   th:text="${bookingConfirmation}">Booking confirmed</p>
+<h2>Book a Room</h2>
+<form method="post" action="/bookings" class="booking-form">
+    <label for="roomId">Room</label>
+    <select id="roomId" name="room">
+        <option th:each="roomDay : ${rooms}"
+                th:value="${roomDay.room.name}"
+                th:text="${roomDay.room.name}"
+                th:selected="${bookingRoom != null and bookingRoom == roomDay.room.name}">Salle A1</option>
+    </select>
+    <label for="bookingDate">Date</label>
+    <input id="bookingDate" type="date" name="date" th:value="${bookingDate}">
+    <label for="bookingStart">Start</label>
+    <input id="bookingStart" type="time" name="start" th:value="${bookingStart}">
+    <label for="bookingEnd">End</label>
+    <input id="bookingEnd" type="time" name="end" th:value="${bookingEnd}">
+    <button type="submit">Book</button>
+</form>
 <table>
     <thead>
     <tr>
