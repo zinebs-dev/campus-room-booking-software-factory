@@ -17,9 +17,3 @@ Java 21+, Spring Boot, Spring MVC + Thymeleaf (server-rendered), Spring Data JPA
 - Every ticket has at least one end-to-end MockMvc test; business rules are plain JUnit tests.
 - A change request arrives in week 4 and must go through the workflow: clarify, update decisions/spec/tickets, then build with tests and review.
 - Never silently change code: trace changes in ADRs, spec and tickets.
-
-## Known gap (code vs constraints)
-The code currently uses PostgreSQL 17, Docker Compose and Testcontainers (ticket #2, ADR-0023).
-The target is embedded H2. The migration is a dedicated ticket (see the ticket list).
-Do not change the database, its dependencies or the test infrastructure outside that ticket.
-Remove this section when the migration is merged.

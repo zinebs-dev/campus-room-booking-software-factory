@@ -15,16 +15,16 @@ public class Room {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, unique = true, columnDefinition = "text")
+	@Column(nullable = false, unique = true)
 	private String name;
 
-	@Column(nullable = false, columnDefinition = "text")
+	@Column(nullable = false)
 	private String building;
 
 	@Column(nullable = false)
 	private int capacity;
 
-	@Column(nullable = false, columnDefinition = "text")
+	@Column(nullable = false)
 	private String equipment;
 
 	@Column(nullable = false)
