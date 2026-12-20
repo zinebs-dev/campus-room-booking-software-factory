@@ -6,3 +6,7 @@ INSERT INTO room (name, building, capacity, equipment, restricted) VALUES ('Amph
 INSERT INTO room (name, building, capacity, equipment, restricted) VALUES ('Labo informatique 1', 'Bloc C', 25, 'postes informatiques, projecteur, climatisation', TRUE);
 INSERT INTO room (name, building, capacity, equipment, restricted) VALUES ('Salle de réunion', 'Administration', 12, 'écran interactif, visioconférence, Wi-Fi', TRUE);
 INSERT INTO room (name, building, capacity, equipment, restricted) VALUES ('Salle des professeurs', 'Administration', 15, 'projecteur, Wi-Fi, climatisation', TRUE);
+INSERT INTO app_user (id, name, role) VALUES (1, 'Amine Benali', 'STUDENT');
+INSERT INTO app_user (id, name, role) VALUES (2, 'Salma Idrissi', 'STUDENT');
+INSERT INTO app_user (id, name, role) VALUES (3, 'Youssef Amrani', 'STUDENT');
+INSERT INTO app_user (id, name, role) VALUES (4, 'Nadia Tazi', 'STAFF');
