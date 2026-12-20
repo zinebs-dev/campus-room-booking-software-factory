@@ -16,6 +16,7 @@ import java.util.Properties;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BookingRulesTest {
@@ -120,6 +121,39 @@ class BookingRulesTest {
 		assertTrue(refusal.isPresent(), () -> "A start beyond the Booking horizon must be refused");
 		assertTrue(refusal.get().contains("Booking horizon"),
 			() -> "Refusal should name the Booking horizon: " + refusal.get());
+	}
+
+	@Test
+	void overlappingIntervalsAreADoubleBooking() {
+		Instant existingStart = Instant.parse("2026-01-17T10:00:00Z");
+		Instant existingEnd = Instant.parse("2026-01-17T11:00:00Z");
+		Instant requestedStart = Instant.parse("2026-01-17T10:30:00Z");
+		Instant requestedEnd = Instant.parse("2026-01-17T11:30:00Z");
+
+		assertTrue(BookingRules.overlaps(requestedStart, requestedEnd, existingStart, existingEnd),
+			() -> "Intervals that each start before the other ends must overlap");
+	}
+
+	@Test
+	void bookingStartingAsAnotherEndsIsNotADoubleBooking() {
+		Instant existingStart = Instant.parse("2026-01-17T10:00:00Z");
+		Instant existingEnd = Instant.parse("2026-01-17T11:00:00Z");
+		Instant requestedStart = Instant.parse("2026-01-17T11:00:00Z");
+		Instant requestedEnd = Instant.parse("2026-01-17T12:00:00Z");
+
+		assertFalse(BookingRules.overlaps(requestedStart, requestedEnd, existingStart, existingEnd),
+			() -> "A Booking starting exactly as another ends must not overlap");
+	}
+
+	@Test
+	void cancelledBookingIsIgnoredByOverlapPredicate() {
+		Instant existingStart = Instant.parse("2026-01-17T10:00:00Z");
+		Instant existingEnd = Instant.parse("2026-01-17T11:00:00Z");
+		Instant requestedStart = Instant.parse("2026-01-17T10:30:00Z");
+		Instant requestedEnd = Instant.parse("2026-01-17T11:30:00Z");
+
+		assertFalse(BookingRules.overlaps(requestedStart, requestedEnd, existingStart, existingEnd, true),
+			() -> "A Cancelled booking must be ignored by the overlap predicate");
 	}
 
 	@Test

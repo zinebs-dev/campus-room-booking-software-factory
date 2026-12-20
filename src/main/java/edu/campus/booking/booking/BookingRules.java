@@ -27,6 +27,23 @@ public class BookingRules {
 		this.horizonDays = horizonDays;
 	}
 
+	public static boolean overlaps(Instant requestedStart, Instant requestedEnd, Instant existingStart,
+			Instant existingEnd) {
+		return overlaps(requestedStart, requestedEnd, existingStart, existingEnd, false);
+	}
+
+	public static boolean overlaps(Instant requestedStart, Instant requestedEnd, Instant existingStart,
+			Instant existingEnd, boolean existingCancelled) {
+		if (existingCancelled) {
+			return false;
+		}
+		return requestedStart.isBefore(existingEnd) && existingStart.isBefore(requestedEnd);
+	}
+
+	public static boolean overlaps(Booking existing, Instant requestedStart, Instant requestedEnd) {
+		return overlaps(requestedStart, requestedEnd, existing.getStart(), existing.getEnd(), existing.isCancelled());
+	}
+
 	public Optional<String> validate(LocalDateTime start, LocalDateTime end) {
 		if (!isOnGrid(start) || !isOnGrid(end)) {
 			return Optional.of("Start and end must fall on the 30-minute grid.");
