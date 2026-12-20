@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Room Booking</title>
+</head>
+<body>
+<header th:replace="~{fragments/user-switcher :: switcher}"></header>
+<h1 th:text="|Day view for ${selectedDate}|">Day view for 2026-01-16</h1>
+<form method="get" action="/">
+    <label for="date">Date</label>
+    <select id="date" name="date">
+        <option th:each="d : ${selectableDates}"
+                th:value="${d}"
+                th:text="${d}"
+                th:selected="${d.equals(selectedDate)}">2026-01-16</option>
+    </select>
+    <button type="submit">Show</button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Building</th>
+        <th>Capacity</th>
+        <th>Equipment</th>
+        <th>Restricted room</th>
+        <th>Occupied</th>
+        <th>Available</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="roomDay : ${rooms}" th:attr="data-room=${roomDay.room.name}">
+        <td th:text="${roomDay.room.name}">Name</td>
+        <td th:text="${roomDay.room.building}">Building</td>
+        <td th:text="${roomDay.room.capacity}">Capacity</td>
+        <td th:text="${roomDay.room.equipment}">Equipment</td>
+        <td th:text="${roomDay.room.restricted} ? 'staff only' : ''"></td>
+        <td class="occupied" th:text="${roomDay.occupiedText}"></td>
+        <td class="available" th:text="${roomDay.availableText}">00:00-24:00</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

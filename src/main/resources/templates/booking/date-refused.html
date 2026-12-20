@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Room Booking</title>
+</head>
+<body>
+<header th:replace="~{fragments/user-switcher :: switcher}"></header>
+<h1>Date outside the allowed range</h1>
+<p th:text="|Allowed range: ${allowedFrom} to ${allowedTo}|">Allowed range: 2026-01-16 to 2026-02-15</p>
+</body>
+</html>
