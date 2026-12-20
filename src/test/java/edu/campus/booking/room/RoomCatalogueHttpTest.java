@@ -1,50 +1,34 @@
 package edu.campus.booking.room;
 
-import edu.campus.booking.PostgresImage;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Testcontainers
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
 class RoomCatalogueHttpTest {
 
-	@Container
-	static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer(PostgresImage.fromCompose())
-		.withDatabaseName("campus_booking")
-		.withUsername("campus_booking")
-		.withPassword("campus_booking");
-
-	@DynamicPropertySource
-	static void datasource(DynamicPropertyRegistry registry) {
-		registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
-		registry.add("spring.datasource.username", POSTGRES::getUsername);
-		registry.add("spring.datasource.password", POSTGRES::getPassword);
-	}
-
-	@Value("${local.server.port}")
-	int port;
+	@Autowired
+	MockMvc mockMvc;
 
 	@Test
 	void homePageListsSeededRoomCatalogue() throws Exception {
-		HttpResponse<String> response = get("/");
+		MvcResult response = mockMvc.perform(get("/")).andReturn();
 
-		assertEquals(200, response.statusCode());
-		String page = response.body();
+		assertEquals(200, response.getResponse().getStatus());
+		String page = response.getResponse().getContentAsString(StandardCharsets.UTF_8);
 		assertRoom(page, "Salle A1", "Bloc A", "30", "projecteur, tableau blanc, Wi-Fi");
 		assertRoom(page, "Salle A2", "Bloc A", "40", "projecteur, tableau blanc, climatisation");
 		assertRoom(page, "Salle B1", "Bloc B", "20", "tableau blanc, prises électriques, Wi-Fi");
@@ -57,10 +41,11 @@ class RoomCatalogueHttpTest {
 
 	@Test
 	void restrictedRoomsAreMarkedStaffOnly() throws Exception {
-		HttpResponse<String> response = get("/");
+		MvcResult response = mockMvc.perform(get("/")).andReturn();
 
-		assertEquals(200, response.statusCode());
-		Matcher matcher = Pattern.compile("(?i)staff only").matcher(response.body());
+		assertEquals(200, response.getResponse().getStatus());
+		Matcher matcher = Pattern.compile("(?i)staff only")
+			.matcher(response.getResponse().getContentAsString(StandardCharsets.UTF_8));
 		int marks = 0;
 		while (matcher.find()) {
 			marks++;
@@ -73,11 +58,6 @@ class RoomCatalogueHttpTest {
 		assertTrue(page.contains(building), () -> "Missing building for " + name + ": " + building);
 		assertTrue(page.contains(capacity), () -> "Missing Capacity for " + name + ": " + capacity);
 		assertTrue(page.contains(equipment), () -> "Missing Equipment for " + name + ": " + equipment);
-	}
-
-	private HttpResponse<String> get(String path) throws Exception {
-		HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).GET().build();
-		return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 	}
 
 }
