@@ -1,5 +1,7 @@
 # Registering again replaces the Activation link of an inactive account
 
+_Superseded by [ADR-0024](0024-user-switcher-replaces-accounts.md)._
+
 _Clarifies [ADR-0001](0001-identity-and-role-based-access.md): what a self-registered User does when their Activation link expires._
 
 A person who self-registered and never activated may self-register again with the same email

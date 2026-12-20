@@ -1,5 +1,7 @@
 # What this version deliberately does not do
 
+_Superseded by [ADR-0027](0027-core-scope-five-stories.md)._
+
 The app is scoped to seeing availability, booking a room and cancelling your own booking, with three roles and a staff-only room rule. Everything below was considered during design and left out on purpose, not forgotten. Each is a candidate for a later iteration, and adding one reopens the ADR named in brackets.
 
 - **Email notifications** (booking confirmations, reminders). Mail exists only to deliver activation links. [0001]

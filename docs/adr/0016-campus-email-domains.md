@@ -1,5 +1,7 @@
 # Campus email domains are matched exactly
 
+_Superseded by [ADR-0024](0024-user-switcher-replaces-accounts.md)._
+
 _Clarifies [ADR-0001](0001-identity-and-role-based-access.md): the campus domain check on both account-creation paths._
 
 The campus issues two email address domains, and the two account-creation paths do not accept

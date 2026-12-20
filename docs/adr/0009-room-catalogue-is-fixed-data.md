@@ -1,5 +1,7 @@
 # The room catalogue is fixed data, not a feature
 
+_Clarified by [ADR-0024](0024-user-switcher-replaces-accounts.md) and [ADR-0025](0025-embedded-in-memory-h2.md): there is no Administrator Role, and the in-memory database is rebuilt empty at each start, so no row-preserving re-seed rule is needed._
+
 Rooms arrive in the database through seed data or a migration: their name, building, capacity, equipment and whether they are restricted. The app offers no screen to create, edit, remove or reclassify a room, and no role — `ADMIN` included — can do so from inside it. Adding a room or changing its restricted status is a data change shipped with a release, and the seed data is the single place where "which rooms are special" is answered.
 
 ## Room fields

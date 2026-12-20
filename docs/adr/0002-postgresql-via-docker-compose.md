@@ -1,5 +1,7 @@
 # PostgreSQL in Docker, configured from the environment
 
+_Superseded by [ADR-0025](0025-embedded-in-memory-h2.md)._
+
 Persistent state lives in PostgreSQL, run as a service by Docker Compose with a named volume so the data outlives container restarts and recreation. Spring Boot reaches it through datasource settings supplied by the environment — host, database, user and password — so no credential appears in the source tree. Spring Data JPA remains the persistence approach: entities, repositories and services keep their shape, and only the database underneath changes. The bootstrap administrator rule is untouched by this move — it is created only when no `ADMIN` account exists, which now means "in this database", not "in this process".
 
 ## Considered Options

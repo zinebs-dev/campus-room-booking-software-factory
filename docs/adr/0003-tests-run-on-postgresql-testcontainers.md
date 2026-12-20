@@ -1,5 +1,7 @@
 # Integration tests run against PostgreSQL via Testcontainers
 
+_Superseded by [ADR-0025](0025-embedded-in-memory-h2.md)._
+
 Integration tests obtain their database from Testcontainers: each run starts a PostgreSQL container using the same image and version as the Compose service, points Spring Boot's datasource at it, and throws it away afterwards. Test data is isolated per run, so no test depends on another's leftovers. The booking overlap rule is proven against real PostgreSQL — the same engine, locking and range behaviour that will enforce it in production — rather than a stand-in. Docker must therefore be running to execute the integration suite.
 
 ## Considered Options

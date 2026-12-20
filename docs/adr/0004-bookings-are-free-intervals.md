@@ -1,5 +1,7 @@
 # Bookings are free intervals on a 30-minute grid
 
+_Clarified by [ADR-0026](0026-double-booking-per-room-lock.md): the overlap rule is enforced by the Room row lock, not by a PostgreSQL constraint._
+
 A **Booking** is one **User** claiming one **Room** on a date, from a start time to an end time the user chooses; both sit on 30-minute boundaries, and the app computes the duration from them. There are no predefined packages: any length inside the permitted minimum and maximum can be taken. Two bookings on the same room conflict exactly when their intervals intersect.
 
 ## Considered Options

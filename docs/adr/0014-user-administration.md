@@ -1,5 +1,7 @@
 # User administration is a list, a search, and a role change
 
+_Superseded by [ADR-0024](0024-user-switcher-replaces-accounts.md)._
+
 An administrator screen lists every user with their email, role and activation status, allows searching by email, changes a role between `STUDENT` and `STAFF`, creates an account from an email address plus a role, and resends the activation email to an account that was created by an administrator and never activated. Nothing else is offered: no user can be deleted, and no administrator can view or reset anyone's password. A promotion keeps the existing account, password and booking history, and sends no new mail.
 
 ## Considered Options

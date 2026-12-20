@@ -1,5 +1,7 @@
 # Only the booker may cancel, any time before the end
 
+_Clarified by [ADR-0024](0024-user-switcher-replaces-accounts.md): Staff alone has no power over another User's Booking, and there is no Administrator._
+
 A booking may be cancelled by the user who made it, at any moment before its scheduled end — including after it has started, so a meeting that finishes early gives the room back. Once the end time passes, the booking ends normally and nothing can change it afterwards. Staff and administrators have no power over another user's booking: no cancellation, no editing, no reassignment. The lifecycle therefore distinguishes a cancelled booking from one that ended normally.
 
 ## Considered Options
