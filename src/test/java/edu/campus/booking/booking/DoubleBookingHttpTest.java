@@ -234,7 +234,7 @@ class DoubleBookingHttpTest {
 	}
 
 	@Test
-	void studentBookingRestrictedRoomIsStillAcceptedAtThisStage() throws Exception {
+	void studentBookingRestrictedRoomIsRefused() throws Exception {
 		LocalDate date = today.plusDays(1);
 		Room restrictedRoom = roomNamed("Labo informatique 1");
 
@@ -245,9 +245,9 @@ class DoubleBookingHttpTest {
 			.param("end", "11:00"))
 			.andReturn();
 
-		assertEquals(200, response.getResponse().getStatus());
-		assertStoredBooking(date, restrictedRoom, LocalTime.of(10, 0), LocalTime.of(11, 0));
-		assertEquals(1, bookingRepository.count());
+		assertEquals(400, response.getResponse().getStatus());
+		assertTrue(responsePage(response).contains("Restricted room"));
+		assertEquals(0, bookingRepository.count());
 	}
 
 	private void assertStoredBooking(LocalDate date, Room room, LocalTime start, LocalTime end) {

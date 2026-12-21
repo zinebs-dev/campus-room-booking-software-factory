@@ -63,6 +63,15 @@ public class BookingController {
 		}
 
 		User currentUser = currentUserProvider.currentUser(session);
+		Optional<String> restrictedRoomRefusal = BookingRules.restrictedRoomRefusal(currentUser.getRole(),
+			room.isRestricted());
+		if (restrictedRoomRefusal.isPresent()) {
+			ModelAndView refused = dayView(requestedDate, dateParam, room.getName(), startParam, endParam);
+			refused.addObject("restrictedRoomRefusal", restrictedRoomRefusal.get());
+			refused.setStatus(HttpStatus.BAD_REQUEST);
+			return refused;
+		}
+
 		Instant start = LocalDateTime.of(requestedDate, startTime).atZone(campusTimezone).toInstant();
 		Instant end = LocalDateTime.of(requestedDate, endTime).atZone(campusTimezone).toInstant();
 		Booking booking;

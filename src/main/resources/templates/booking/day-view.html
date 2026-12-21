@@ -19,6 +19,8 @@
 </form>
 <p th:if="${fieldValidationError}" class="field-validation" role="alert"
    th:text="${fieldValidationError}">Field validation message</p>
+<p th:if="${restrictedRoomRefusal}" class="restricted-room" role="alert"
+   th:text="${restrictedRoomRefusal}">Restricted room refusal</p>
 <p th:if="${doubleBookingRefusal}" class="double-booking" role="alert"
    th:text="${doubleBookingRefusal}">Double booking refusal</p>
 <p th:if="${bookingConfirmation}" class="booking-confirmation" role="status"
