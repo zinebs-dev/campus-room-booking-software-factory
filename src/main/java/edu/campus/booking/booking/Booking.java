@@ -75,6 +75,10 @@ public class Booking {
 		return cancelled;
 	}
 
+	public void cancel() {
+		this.cancelled = true;
+	}
+
 	public LocalDate dateIn(ZoneId campusTimezone) {
 		return start.atZone(campusTimezone).toLocalDate();
 	}

@@ -45,6 +45,14 @@ public class BookingRules {
 		return overlaps(requestedStart, requestedEnd, existing.getStart(), existing.getEnd(), existing.isCancelled());
 	}
 
+	public static boolean canCancel(Instant end, boolean cancelled, Instant now) {
+		return !cancelled && now.isBefore(end);
+	}
+
+	public static boolean isEnded(Instant end, boolean cancelled, Instant now) {
+		return !cancelled && !now.isBefore(end);
+	}
+
 	public static Optional<String> restrictedRoomRefusal(Role role, boolean restrictedRoom) {
 		if (restrictedRoom && role != Role.STAFF) {
 			return Optional.of("Restricted room: only Staff may book this Room.");
