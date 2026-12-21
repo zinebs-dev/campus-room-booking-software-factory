@@ -19,4 +19,5 @@
 | 2026-12-20 | Ticket #20 : double réservation | … | Test de concurrence rouge (attendu 1, obtenu 2) puis vert avec le verrou |
 | 2026-12-21 | Ticket #21 : salles restreintes | … | Un test de #20 figeait l'ancien comportement, réécrit ; bande Occupied toujours visible |
 | 2026-12-21 | Ticket #22 : mes réservations | … | Classement d'une réservation annulée tranché en session |
+| 2026-12-21 |Étape 5 : rétro (@retro) | (durée) | La rétro a voulu lire la base des sessions d'OpenCode (refusé, sources limitées au dépôt) ; deux améliorations retenues : vérifier les critères avant de fermer un ticket (déjà corrigé), vérifier les dépendances des skills ; nettoyage de instructor-constraints.md et du journal |
 
