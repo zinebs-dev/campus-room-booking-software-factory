@@ -1,5 +1,6 @@
 package edu.campus.booking.booking;
 
+import edu.campus.booking.user.Role;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -164,6 +165,45 @@ class BookingRulesTest {
 		assertTrue(refusal.isPresent(), () -> "A Booking ending after midnight must be refused");
 		assertTrue(refusal.get().toLowerCase().contains("midnight"),
 			() -> "Refusal should name midnight: " + refusal.get());
+	}
+
+	@Test
+	void studentIsRefusedARestrictedRoom() {
+		Optional<String> refusal = BookingRules.restrictedRoomRefusal(Role.STUDENT, true);
+
+		assertTrue(refusal.isPresent(), () -> "A Student must be refused a Restricted room");
+		assertTrue(refusal.get().contains("Restricted room"),
+			() -> "Refusal should name the Restricted room: " + refusal.get());
+	}
+
+	@Test
+	void studentMayBookANonRestrictedRoom() {
+		assertTrue(BookingRules.restrictedRoomRefusal(Role.STUDENT, false).isEmpty(),
+			() -> "A Student may book a Room that is not a Restricted room");
+	}
+
+	@Test
+	void staffMayBookARestrictedRoom() {
+		assertTrue(BookingRules.restrictedRoomRefusal(Role.STAFF, true).isEmpty(),
+			() -> "Staff may book a Restricted room");
+	}
+
+	@Test
+	void staffMayBookANonRestrictedRoom() {
+		assertTrue(BookingRules.restrictedRoomRefusal(Role.STAFF, false).isEmpty(),
+			() -> "Staff may book a Room that is not a Restricted room");
+	}
+
+	@Test
+	void restrictedRoomRefusalIsDistinctFromFieldValidationAndDoubleBooking() {
+		String refusal = BookingRules.restrictedRoomRefusal(Role.STUDENT, true).orElseThrow();
+
+		assertTrue(refusal.contains("Staff"), () -> "Refusal should name the Staff Role: " + refusal);
+		assertFalse(refusal.contains("Double booking"),
+			() -> "Restricted room refusal must be distinct from the Double booking refusal: " + refusal);
+		assertFalse(refusal.contains("30-minute") || refusal.contains("Duration limit")
+				|| refusal.contains("Booking horizon") || refusal.toLowerCase().contains("future"),
+			() -> "Restricted room refusal must be distinct from field validation: " + refusal);
 	}
 
 	private void assertAccepted(LocalDateTime start, LocalDateTime end) {

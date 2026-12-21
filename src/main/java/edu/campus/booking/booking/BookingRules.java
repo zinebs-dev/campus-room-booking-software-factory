@@ -1,5 +1,6 @@
 package edu.campus.booking.booking;
 
+import edu.campus.booking.user.Role;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -42,6 +43,13 @@ public class BookingRules {
 
 	public static boolean overlaps(Booking existing, Instant requestedStart, Instant requestedEnd) {
 		return overlaps(requestedStart, requestedEnd, existing.getStart(), existing.getEnd(), existing.isCancelled());
+	}
+
+	public static Optional<String> restrictedRoomRefusal(Role role, boolean restrictedRoom) {
+		if (restrictedRoom && role != Role.STAFF) {
+			return Optional.of("Restricted room: only Staff may book this Room.");
+		}
+		return Optional.empty();
 	}
 
 	public Optional<String> validate(LocalDateTime start, LocalDateTime end) {
