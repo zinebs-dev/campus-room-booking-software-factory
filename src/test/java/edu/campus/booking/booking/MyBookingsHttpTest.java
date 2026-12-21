@@ -131,6 +131,7 @@ class MyBookingsHttpTest {
 	@Test
 	void cancellingOwnBookingKeepsTheRowMarksItCancelledAndReleasesTheInterval() throws Exception {
 		LocalDate date = TODAY.plusDays(1);
+		createBooking(2L, "Salle A1", date, LocalTime.of(9, 0), LocalTime.of(10, 0));
 		Booking booking = createBooking(1L, "Salle A1", date, LocalTime.of(10, 0), LocalTime.of(11, 0));
 		Long bookingId = booking.getId();
 		Instant originalStart = booking.getStart();
@@ -147,15 +148,15 @@ class MyBookingsHttpTest {
 		assertTrue(stored.isCancelled(), () -> "Cancelling should set the cancelled marker");
 		assertEquals(originalStart, stored.getStart(), () -> "Cancelling must not change the interval");
 		assertEquals(originalEnd, stored.getEnd(), () -> "Cancelling must not change the interval");
-		assertEquals(1, bookingRepository.count(), () -> "Cancelling must not delete the row");
+		assertEquals(2, bookingRepository.count(), () -> "Cancelling must not delete the row");
 
-		String dayView = pageOf(get("/").param("date", date.toString()).session(sessionAs(2L)));
+		String dayView = pageOf(get("/").param("date", date.toString()).session(sessionAs(3L)));
 		String row = rowFor(dayView, "Salle A1");
-		assertEquals("", cellText(row, "occupied"), () -> "A Cancelled booking must not occupy its Room");
-		assertEquals("00:00-24:00", cellText(row, "available"),
+		assertEquals("09:00-10:00", cellText(row, "occupied"), () -> "A Cancelled booking must not occupy its Room");
+		assertEquals("00:00-09:00, 10:00-24:00", cellText(row, "available"),
 			() -> "The released interval should show as Available");
 
-		MvcResult rebooked = mockMvc.perform(post("/bookings").session(sessionAs(2L))
+		MvcResult rebooked = mockMvc.perform(post("/bookings").session(sessionAs(3L))
 			.param("room", "Salle A1")
 			.param("date", date.toString())
 			.param("start", "10:00")
@@ -166,8 +167,8 @@ class MyBookingsHttpTest {
 		String rebookedPage = responsePage(rebooked);
 		assertTrue(rebookedPage.contains("booking-confirmation"),
 			() -> "Another User should be able to book the released interval: " + rebookedPage);
-		assertEquals(2, bookingRepository.count());
-		assertEquals(1, bookingRepository.findAll().stream().filter(storedBooking -> !storedBooking.isCancelled()).count(),
+		assertEquals(3, bookingRepository.count());
+		assertEquals(1, bookingRepository.findAll().stream().filter(Booking::isCancelled).count(),
 			() -> "The new Booking should be un-cancelled");
 	}
 
@@ -238,6 +239,26 @@ class MyBookingsHttpTest {
 		String myBookings = pageOf(get("/bookings").session(sessionAs(1L)));
 		assertFalse(myBookings.contains("action=\"/bookings/" + anotherUsers.getId() + "/cancel\""),
 			() -> "No cancel action should be offered for another User's Booking: " + myBookings);
+	}
+
+	@Test
+	void staffMemberCannotCancelAnotherUsersBooking() throws Exception {
+		Booking booking = createBooking(1L, "Salle A1", TODAY.plusDays(1), LocalTime.of(10, 0),
+			LocalTime.of(11, 0));
+
+		MvcResult response = mockMvc.perform(post("/bookings/" + booking.getId() + "/cancel").session(sessionAs(4L)))
+			.andReturn();
+
+		assertEquals(400, response.getResponse().getStatus());
+		String refusal = elementText(responsePage(response), "cancel-refusal");
+		assertTrue(refusal.toLowerCase().contains("booker"),
+			() -> "Staff must not cancel another User's Booking: " + refusal);
+		assertFalse(bookingRepository.findById(booking.getId()).orElseThrow().isCancelled(),
+			() -> "Another User's Booking must stay un-cancelled");
+
+		String staffMyBookings = pageOf(get("/bookings").session(sessionAs(4L)));
+		assertFalse(staffMyBookings.contains("action=\"/bookings/" + booking.getId() + "/cancel\""),
+			() -> "No cancel action should be offered to Staff for another User's Booking: " + staffMyBookings);
 	}
 
 	private Booking createBooking(long userId, String roomName, LocalDate date, LocalTime start, LocalTime end) {

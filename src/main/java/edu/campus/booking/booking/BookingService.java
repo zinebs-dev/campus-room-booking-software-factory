@@ -48,7 +48,7 @@ public class BookingService {
 		if (booking.isCancelled()) {
 			throw new CancelBookingException("A Cancelled booking cannot be cancelled again.");
 		}
-		if (!BookingRules.canCancel(booking.getEnd(), false, clock.instant())) {
+		if (BookingRules.isEnded(booking.getEnd(), booking.isCancelled(), clock.instant())) {
 			throw new CancelBookingException("An Ended booking cannot be cancelled.");
 		}
 		booking.cancel();
