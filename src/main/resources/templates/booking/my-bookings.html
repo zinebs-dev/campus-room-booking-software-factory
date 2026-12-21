@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+</head>
+<body>
+<header th:replace="~{fragments/user-switcher :: switcher}"></header>
+<h1>My Bookings</h1>
+<a href="/">Day view</a>
+<p th:if="${cancelRefusal}" class="cancel-refusal" role="alert"
+   th:text="${cancelRefusal}">Cancel refusal</p>
+
+<h2>Upcoming</h2>
+<p th:if="${#lists.isEmpty(upcomingBookings)}">No upcoming Bookings.</p>
+<table class="upcoming-bookings">
+    <thead>
+    <tr>
+        <th>Room</th>
+        <th>Building</th>
+        <th>Capacity</th>
+        <th>Equipment</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="booking : ${upcomingBookings}" th:attr="data-booking=${booking.id}">
+        <td th:text="${booking.roomName}">Room</td>
+        <td th:text="${booking.building}">Building</td>
+        <td th:text="${booking.capacity}">Capacity</td>
+        <td th:text="${booking.equipment}">Equipment</td>
+        <td th:text="${booking.date}">Date</td>
+        <td th:text="${booking.timeRange}">Start-end</td>
+        <td class="booking-status"><span class="upcoming-booking"
+                                         th:text="${booking.status}">Upcoming booking</span></td>
+        <td>
+            <form th:if="${booking.cancellable}" method="post"
+                  th:action="@{/bookings/{id}/cancel(id=${booking.id})}">
+                <button type="submit">Cancel</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Past</h2>
+<p th:if="${#lists.isEmpty(pastBookings)}">No past Bookings.</p>
+<table class="past-bookings">
+    <thead>
+    <tr>
+        <th>Room</th>
+        <th>Building</th>
+        <th>Capacity</th>
+        <th>Equipment</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="booking : ${pastBookings}" th:attr="data-booking=${booking.id}">
+        <td th:text="${booking.roomName}">Room</td>
+        <td th:text="${booking.building}">Building</td>
+        <td th:text="${booking.capacity}">Capacity</td>
+        <td th:text="${booking.equipment}">Equipment</td>
+        <td th:text="${booking.date}">Date</td>
+        <td th:text="${booking.timeRange}">Start-end</td>
+        <td class="booking-status">
+            <span th:if="${booking.cancelled}" class="cancelled-booking">Cancelled booking</span>
+            <span th:if="${booking.ended}" class="ended-booking">Ended booking</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

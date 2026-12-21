@@ -21,4 +21,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
 	List<Booking> findByRoomIdAndCancelledFalseOrderByStartAsc(Long roomId);
 
+	List<Booking> findByUserIdOrderByStartAsc(Long userId);
+
 }
