@@ -65,7 +65,16 @@ public class BookingController {
 		User currentUser = currentUserProvider.currentUser(session);
 		Instant start = LocalDateTime.of(requestedDate, startTime).atZone(campusTimezone).toInstant();
 		Instant end = LocalDateTime.of(requestedDate, endTime).atZone(campusTimezone).toInstant();
-		Booking booking = bookingService.createBooking(currentUser, room, start, end);
+		Booking booking;
+		try {
+			booking = bookingService.createBooking(currentUser, room, start, end);
+		}
+		catch (DoubleBookingException ex) {
+			ModelAndView refused = dayView(requestedDate, dateParam, room.getName(), startParam, endParam);
+			refused.addObject("doubleBookingRefusal", ex.getMessage());
+			refused.setStatus(HttpStatus.BAD_REQUEST);
+			return refused;
+		}
 
 		ModelAndView confirmed = dayView(requestedDate, requestedDate.toString(), room.getName(),
 			TIME_FORMAT.format(startTime), TIME_FORMAT.format(endTime));

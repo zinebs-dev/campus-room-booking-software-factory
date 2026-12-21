@@ -19,4 +19,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 		""")
 	List<Occupancy> findOccupancy(@Param("dayStart") Instant dayStart, @Param("dayEnd") Instant dayEnd);
 
+	List<Booking> findByRoomIdAndCancelledFalseOrderByStartAsc(Long roomId);
+
 }
